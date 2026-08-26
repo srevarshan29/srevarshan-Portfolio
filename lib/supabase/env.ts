@@ -8,7 +8,8 @@ export function isSupabaseConfigured() {
 export function getSupabaseUrl() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!url) throw new Error("NEXT_PUBLIC_SUPABASE_URL is not set");
-  return url;
+  // Accept pasted API URLs like https://<id>.supabase.co/rest/v1/
+  return url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
 }
 
 export function getSupabaseAnonKey() {
